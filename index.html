@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RESUME</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Hide everything during print except resume */
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #resume-content,
+        #resume-content * {
+          visibility: visible;
+        }
+        #resume-content {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+        }
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f0f0;
+        padding: 20px;
+        line-height: 1.4;
+      }
+
+      .page-wrapper {
+        max-width: 850px;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Download Button */
+      .download-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #2196f3;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+        z-index: 1000;
+      }
+
+      .download-btn:hover {
+        background: #1976d2;
+      }
+
+      /* Header */
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px 35px;
+        text-align: center;
+      }
+
+      .name {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .title {
+        font-size: 13px;
+        font-weight: 300;
+        margin-bottom: 8px;
+      }
+
+      .contact-info {
+        font-size: 10.5px;
+        line-height: 1.5;
+      }
+
+      .contact-info a {
+        color: white;
+        text-decoration: none;
+      }
+
+      /* Main Content */
+      .content {
+        display: flex;
+        gap: 25px;
+        padding: 25px 35px 30px 35px;
+      }
+
+      .main-column {
+        flex: 2;
+      }
+
+      .side-column {
+        flex: 1;
+        border-left: 2px solid #667eea;
+        padding-left: 20px;
+      }
+
+      /* Section Styles */
+      h2 {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #667eea;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
+        margin-top: 0;
+      }
+
+      .section {
+        margin-bottom: 18px;
+      }
+
+      .side-column .section {
+        margin-bottom: 16px;
+      }
+
+      p {
+        font-size: 10.5px;
+        line-height: 1.5;
+        text-align: justify;
+      }
+
+      /* Job Items */
+      .job {
+        margin-bottom: 14px;
+        page-break-inside: avoid;
+      }
+
+      .job-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 2px;
+      }
+
+      .job-period {
+        font-size: 10px;
+        color: #666;
+        font-style: italic;
+        margin-bottom: 5px;
+      }
+
+      .job ul {
+        margin-left: 16px;
+        font-size: 10.5px;
+        line-height: 1.5;
+      }
+
+      .job li {
+        margin-bottom: 3px;
+      }
+
+      /* Project */
+      .project {
+        margin-bottom: 10px;
+      }
+
+      .project-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 2px;
+      }
+
+      .project-subtitle {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-bottom: 5px;
+      }
+
+      .project ul {
+        margin-left: 16px;
+        font-size: 10.5px;
+        line-height: 1.5;
+      }
+
+      .project li {
+        margin-bottom: 3px;
+      }
+
+      /* Tech Badges */
+      .tech-badges {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .badge {
+        background: #667eea;
+        color: white;
+        padding: 3px 8px;
+        border-radius: 3px;
+        font-size: 9px;
+        font-weight: 600;
+        display: inline-block;
+      }
+
+      /* Side Column Content */
+      .side-column p {
+        font-size: 10.5px;
+        line-height: 1.6;
+      }
+
+      .side-column h2 {
+        font-size: 12px;
+        margin-top: 0;
+      }
+
+      .education-item {
+        margin-bottom: 5px;
+      }
+
+      .education-title {
+        font-weight: 700;
+        font-size: 10.5px;
+        margin-bottom: 2px;
+      }
+
+      .education-detail {
+        font-size: 10px;
+        color: #666;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 12px 20px;
+        background: #f9f9f9;
+        border-top: 1px solid #e0e0e0;
+        font-size: 9px;
+        color: #666;
+      }
+
+      /* Print Styles */
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+
+        .page-wrapper {
+          box-shadow: none;
+          max-width: 100%;
+          margin: 0;
+        }
+
+        .download-btn {
+          display: none !important;
+        }
+
+        .header {
+          background: white !important;
+          color: black !important;
+          border-bottom: 3px solid #333;
+        }
+
+        .name,
+        .title,
+        .contact-info,
+        .contact-info a {
+          color: black !important;
+        }
+
+        h2 {
+          color: #333 !important;
+          border-bottom-color: #333 !important;
+        }
+
+        .side-column {
+          border-left-color: #333;
+        }
+
+        .badge {
+          background: #d0d0d0 !important;
+          color: #333 !important;
+        }
+
+        .job,
+        .project,
+        .section {
+          page-break-inside: avoid;
+        }
+
+        /* Remove page numbers and URLs */
+        @page {
+          margin: 0.5in;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content {
+          flex-direction: column;
+        }
+
+        .side-column {
+          border-left: none;
+          border-top: 2px solid #667eea;
+          padding-left: 0;
+          padding-top: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="download-btn" onclick="window.print()">
+      📄 Download PDF (Print)
+    </button>
+
+    <div class="page-wrapper" id="resume-content">
+      <!-- HEADER -->
+      <div class="header">
+        <div class="name">JUNAID ALI KHAN</div>
+        <div class="title">
+          Backend Engineer | Node.js & TypeScript | SaaS & System Design
+        </div>
+        <div class="contact-info">
+          📧 junaidalikhan0704@gmail.com | 📞 +91-639-481-7170 | 🔗
+          <a href="https://github.com/juna0704">github.com/juna0704</a> | 💼
+          <a href="https://linkedin.com/in/junaidalikhan0704"
+            >linkedin.com/in/junaidalikhan0704</a
+          >
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="content">
+        <!-- LEFT COLUMN -->
+        <div class="main-column">
+          <!-- SUMMARY -->
+          <div class="section">
+            <h2>Professional Summary</h2>
+            <p>
+              Backend Engineer with strong experience in building scalable,
+              secure, and business-critical systems using Node.js and
+              TypeScript. Brings a unique combination of technical expertise and
+              operational leadership gained from managing manufacturing, retail,
+              and service-based businesses. Experienced in developing SaaS
+              platforms, analytics-driven systems, and backend architectures
+              aligned with real-world business needs.
+            </p>
+          </div>
+
+          <!-- EXPERIENCE -->
+          <div class="section">
+            <h2>Professional Experience</h2>
+
+            <div class="job">
+              <div class="job-title">
+                Software Engineer (Backend) & SaaS Product Developer
+              </div>
+              <div class="job-period">2024 – Present</div>
+              <ul>
+                <li>
+                  Working as an independent backend engineer and freelancer,
+                  delivering production-ready web applications, SaaS platforms,
+                  and automation tools for diverse real-world business use cases
+                </li>
+                <li>
+                  Successfully designed, developed, and delivered
+                  <strong>30+ production-grade applications and tools</strong>
+                  for freelance clients, ranging from backend services to
+                  full-stack web applications
+                </li>
+                <li>
+                  Designing and developing a production-grade Trading Journal
+                  SaaS platform focused on analytics-driven decision making,
+                  data accuracy, and system reliability
+                </li>
+                <li>
+                  Building secure backend systems with authentication,
+                  role-based access control, background processing, and
+                  audit-ready data models using Node.js and TypeScript
+                </li>
+                <li>
+                  Developed scalable web scraping systems for price comparison
+                  across multiple electronics e-commerce platforms, handling
+                  data normalization, scheduling, retries, and fault tolerance
+                </li>
+                <li>
+                  Created plagiarism detection tools and browser-based Chrome
+                  extensions to automate content analysis and improve client
+                  workflows
+                </li>
+                <li>
+                  Delivering custom backend services and web applications for
+                  freelance clients, with a strong focus on performance
+                  optimization, scalability, and long-term maintainability
+                </li>
+              </ul>
+            </div>
+
+            <div class="job">
+              <div class="job-title">
+                Founder & Operations Head — Manufacturing (Readymade Garments)
+              </div>
+              <div class="job-period">2020 – 2024</div>
+              <ul>
+                <li>
+                  Founded and operated a manufacturing unit managing production,
+                  workforce, procurement, and financial planning
+                </li>
+                <li>
+                  Implemented structured workflows, reporting systems, and
+                  operational controls to improve efficiency
+                </li>
+                <li>
+                  Developed strong leadership, accountability, and long-term
+                  operational planning skills
+                </li>
+              </ul>
+            </div>
+
+            <div class="job">
+              <div class="job-title">
+                Operations Manager — Moasasa Fahad Ayed Al-Maqati
+              </div>
+              <div class="job-period">2016 – 2019</div>
+              <ul>
+                <li>
+                  Managed daily business operations, reporting, and team
+                  coordination
+                </li>
+                <li>
+                  Improved efficiency through structured workflows and
+                  accountability
+                </li>
+              </ul>
+            </div>
+
+            <div class="job">
+              <div class="job-title">Entrepreneur — Restaurant Business</div>
+              <div class="job-period">2012 – 2015</div>
+              <ul>
+                <li>Founded and managed a full-service restaurant business</li>
+                <li>
+                  Handled budgeting, staffing, procurement, and customer
+                  experience
+                </li>
+              </ul>
+            </div>
+
+            <div class="job">
+              <div class="job-title">
+                Store In-Charge — Landmark International
+              </div>
+              <div class="job-period">2010 – 2012</div>
+              <ul>
+                <li>
+                  Managed retail operations, inventory control, and sales
+                  targets
+                </li>
+                <li>Led staff training and customer engagement initiatives</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- KEY PROJECT -->
+          <div class="section">
+            <h2>Key Project</h2>
+            <div class="project">
+              <div class="project-title">Trading Journal SaaS Platform</div>
+              <div class="project-subtitle">
+                Multi-tenant financial analytics system
+              </div>
+              <ul>
+                <li>
+                  Designed multi-tenant backend using PostgreSQL with Row-Level
+                  Security (RLS)
+                </li>
+                <li>
+                  Implemented background processing using BullMQ and Redis
+                </li>
+                <li>Secure authentication with JWT rotation and OAuth</li>
+                <li>AWS S3 presigned uploads and scheduled analytics jobs</li>
+              </ul>
+              <div class="tech-badges">
+                <span class="badge">Node.js</span>
+                <span class="badge">TypeScript</span>
+                <span class="badge">PostgreSQL</span>
+                <span class="badge">Redis</span>
+                <span class="badge">AWS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="side-column">
+          <div class="section">
+            <h2>Core Skills</h2>
+            <div class="tech-badges">
+              <span class="badge">TypeScript</span>
+              <span class="badge">Node.js</span>
+              <span class="badge">Express</span>
+              <span class="badge">PostgreSQL</span>
+              <span class="badge">MongoDB</span>
+              <span class="badge">Redis</span>
+              <span class="badge">Docker</span>
+              <span class="badge">AWS</span>
+              <span class="badge">Python</span>
+              <span class="badge">FastAPI</span>
+              <span class="badge">Next.js</span>
+              <span class="badge">React</span>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2>Education</h2>
+            <div class="education-item">
+              <div class="education-title">Bachelor's Degree</div>
+              <div class="education-detail">Science & Mathematics</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2>Interests</h2>
+            <p>
+              Trading psychology and analytics<br />
+              Data-driven decision making<br />
+              Backtesting strategies<br />
+              Data-intensive applications<br />
+              Risk-aware system design
+            </p>
+          </div>
+
+          <div class="section">
+            <h2>Focus Areas</h2>
+            <p>
+              Backend Engineering<br />
+              System Design<br />
+              Scalable SaaS Architecture<br />
+              High-Performance APIs
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        Open to long-term opportunities in Saudi Arabia (Riyadh / Jeddah / NEOM)
+        | Last Updated: January 2026
+      </div>
+    </div>
+  </body>
+</html>
